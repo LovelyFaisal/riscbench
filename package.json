@@ -1,5 +1,5 @@
 {
-  "name": "riscv-stack-visualizer",
+  "name": "riscbench",
   "private": true,
   "scripts": {
     "dev": "concurrently -k -n wsl,web -c yellow,cyan \"npm:server\" \"npm:client\"",

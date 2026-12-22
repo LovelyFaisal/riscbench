@@ -63,7 +63,7 @@ export function Toolbar(p: Props) {
             </g>
           ))}
         </svg>
-        <span className="brand-name">Stackbench</span>
+        <span className="brand-name">RiscBench</span>
       </div>
 
       <label className="field">

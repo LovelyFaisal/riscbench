@@ -1,16 +1,16 @@
-# Stackbench
+# RiscBench
 
 **A visual RISC-V assembly debugger that runs your code on the real toolchain and a real emulator.**
 
 Write RISC-V assembly, assemble it with GNU binutils, run it on QEMU, and step through it while
 watching the registers and the stack change, all on one page.
 
-![Stackbench board view: the editor with machine code beside each line, the register file, and the stack drawn as frames, stopped inside add3 with the saved return address and frame pointer visible](docs/screenshot-board.png)
+![RiscBench board view: the editor with machine code beside each line, the register file, and the stack drawn as frames, stopped inside add3 with the saved return address and frame pointer visible](docs/screenshot-board.png)
 
 <details>
 <summary>gdb view: source on the left, register group and disassembly on the right</summary>
 
-![Stackbench gdb view: the source editor on the left, and on the right the gdb-style register group above the disassembly with the current instruction highlighted](docs/screenshot-gdb.png)
+![RiscBench gdb view: the source editor on the left, and on the right the gdb-style register group above the disassembly with the current instruction highlighted](docs/screenshot-gdb.png)
 
 </details>
 
@@ -26,9 +26,9 @@ I wanted to learn RISC-V assembly by *seeing* what my code does. The usual setup
   own simplified CPU model, assembler, and system calls instead of a real toolchain and emulator.
   What you learn there doesn't always match what your Makefile and QEMU do.
 
-## What Stackbench does
+## What RiscBench does
 
-Stackbench combines both: the real tools underneath, a visual debugger on top.
+RiscBench combines both: the real tools underneath, a visual debugger on top.
 
 - **Real toolchain.** Code is assembled and linked with `riscv64-unknown-elf-as` / `ld`, so the
   machine code you see (e.g. `450d` for `c.li a0, 3`) is exactly what GNU produces.

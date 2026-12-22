@@ -1,5 +1,5 @@
 {
-  "name": "riscv-viz-server",
+  "name": "riscbench-server",
   "private": true,
   "type": "module",
   "scripts": {

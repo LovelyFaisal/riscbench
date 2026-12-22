@@ -1,5 +1,5 @@
 {
-  "name": "riscv-viz-client",
+  "name": "riscbench-client",
   "private": true,
   "type": "module",
   "scripts": {
