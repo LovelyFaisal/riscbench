@@ -5,6 +5,15 @@
 Write RISC-V assembly, assemble it with GNU binutils, run it on QEMU, and step through it while
 watching the registers and the stack change, all on one page.
 
+![Stackbench board view: the editor with machine code beside each line, the register file, and the stack drawn as frames, stopped inside add3 with the saved return address and frame pointer visible](docs/screenshot-board.png)
+
+<details>
+<summary>gdb view: source on the left, register group and disassembly on the right</summary>
+
+![Stackbench gdb view: the source editor on the left, and on the right the gdb-style register group above the disassembly with the current instruction highlighted](docs/screenshot-gdb.png)
+
+</details>
+
 ## Why
 
 I wanted to learn RISC-V assembly by *seeing* what my code does. The usual setup gets in the way:
