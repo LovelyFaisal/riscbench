@@ -680,10 +680,34 @@ h2 {
 .editor {
   min-height: 0;
   position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
 }
-.editor > div,
+.editor-body {
+  min-height: 0;
+}
+.editor-body > div,
 .editor .cm-editor {
   height: 100%;
+}
+
+/* VS Code-style status bar under the editor. */
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 3px 14px;
+  border-top: 1px solid var(--pad-edge);
+  background: var(--mask);
+  color: var(--via);
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.statusbar-end {
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .editor.locked .cm-content {
   cursor: default;

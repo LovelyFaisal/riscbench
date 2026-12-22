@@ -83,7 +83,9 @@ export default function App() {
   const [isas, setIsas] = useState<Isa[]>(FALLBACK_ISAS);
   const [isaId, setIsaId] = useState<string>(() => readPref('isa', 'rv64gc'));
   const xlen = isas.find((i) => i.id === isaId)?.xlen ?? 64;
-  const [source, setSource] = useState(() => EXAMPLES[0].source(xlen));
+  // The editor's code is kept in the browser, so a reload doesn't lose your work.
+  const [source, setSource] = useState(() => readPref('source', EXAMPLES[0].source(xlen)));
+  useEffect(() => writePref('source', source), [source]);
   const [build, setBuild] = useState<Build | null>(null);
   const buildRef = useRef<Build | null>(null);
   const [diagnostics, setDiagnostics] = useState<Diagnostic[]>([]);
