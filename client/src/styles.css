@@ -1,0 +1,1100 @@
+/* Theme tokens. The names come from the original circuit-board look (mask = surface,
+   copper = accent for live data, silk = text, via = muted text); the dark theme is now a
+   neutral charcoal with a single blue accent. */
+:root,
+:root[data-theme='dark'] {
+  --mask: #16181d; /* page and raised surfaces */
+  --mask-deep: #0f1114; /* editor, toolbar, pads */
+  --mask-line: rgba(255, 255, 255, 0.06);
+  --pad-edge: #2a2e36;
+  --copper: #5b9dff;
+  --copper-soft: rgba(91, 157, 255, 0.14);
+  --copper-ink: #0a1426;
+  --silk: #e3e6eb;
+  --via: #8b929e;
+  --fault: #f2777f;
+  --fault-soft: rgba(242, 119, 127, 0.12);
+  --selection: rgba(91, 157, 255, 0.26);
+  --syn-op: #e3e6eb;
+  --syn-reg: #c49bf5;
+  --syn-num: #f0b46c;
+  --syn-label: #7ee0b5;
+  --syn-dir: #8b929e;
+  --syn-str: #a6d98a;
+  --syn-comment: #5f6673;
+  --term-addr: #6f9fd8;
+  --dots: none;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --mask: #e4dcc2;
+  --mask-deep: #f1ebda;
+  --mask-line: rgba(43, 74, 63, 0.1);
+  --pad-edge: #c6ba96;
+  --copper: #9c5b22;
+  --copper-soft: rgba(156, 91, 34, 0.12);
+  --copper-ink: #fbf6e8;
+  --silk: #22392f;
+  --via: #5f7a6c;
+  --fault: #b23642;
+  --fault-soft: rgba(178, 54, 66, 0.1);
+  --selection: rgba(156, 91, 34, 0.22);
+  --syn-op: #1b2f27;
+  --syn-reg: #146b5d;
+  --syn-num: #9c5b22;
+  --syn-label: #7a4a0c;
+  --syn-dir: #5f7a6c;
+  --syn-str: #4d6b1b;
+  --syn-comment: #8a9a8c;
+  --term-addr: #2f5fb3;
+  --dots: radial-gradient(var(--mask-line) 1px, transparent 1.2px);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--mask);
+  background-image: var(--dots);
+  background-size: 18px 18px;
+  color: var(--silk);
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 2px;
+}
+
+code,
+pre,
+.mono {
+  font-family: 'Martian Mono', ui-monospace, monospace;
+}
+
+.dim {
+  color: var(--via);
+  opacity: 0.55;
+}
+
+/* ---------- Shell ---------- */
+
+.app {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  height: 100vh;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--pad-edge);
+  background: var(--mask-deep);
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 6px;
+}
+
+.brand-chip rect {
+  fill: var(--mask);
+  stroke: var(--copper);
+  stroke-width: 1.5;
+}
+.brand-chip line {
+  stroke: var(--copper);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--via);
+  font-size: 13px;
+}
+
+.field select {
+  background: var(--mask);
+  border: 1px solid var(--pad-edge);
+  border-radius: 4px;
+  padding: 6px 8px;
+  color: var(--silk);
+  font-family: 'Martian Mono', monospace;
+  font-size: 12px;
+}
+
+.field.compact select {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 4px 8px;
+}
+
+.speed input {
+  width: 110px;
+  accent-color: var(--copper);
+}
+.speed output {
+  font-family: 'Martian Mono', monospace;
+  font-size: 11px;
+  color: var(--silk);
+  min-width: 34px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid var(--pad-edge);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--silk);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--copper);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn.primary {
+  background: var(--copper);
+  border-color: var(--copper);
+  color: var(--copper-ink);
+  font-weight: 600;
+}
+.btn.ghost {
+  border-color: transparent;
+  color: var(--via);
+}
+.btn.ghost:hover:not(:disabled) {
+  color: var(--silk);
+}
+.btn.small {
+  font-size: 12px;
+  padding: 5px 8px;
+}
+.btn.step {
+  border-color: var(--copper);
+}
+.btn.active {
+  background: var(--copper-soft);
+  border-color: var(--copper);
+}
+
+.transport {
+  display: flex;
+  gap: 6px;
+}
+
+.toolbar-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--pad-edge);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.segmented button {
+  border: 0;
+  background: transparent;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--via);
+  cursor: pointer;
+}
+.segmented button[aria-pressed='true'] {
+  background: var(--copper-soft);
+  color: var(--silk);
+}
+
+.conn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--via);
+}
+.conn i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--via);
+}
+.conn.open i {
+  background: var(--copper);
+  box-shadow: 0 0 0 3px var(--copper-soft);
+}
+.conn.closed i {
+  background: var(--fault);
+}
+
+.offline {
+  margin: 0;
+  padding: 8px 18px;
+  background: var(--fault-soft);
+  border-bottom: 1px solid var(--fault);
+  font-size: 13px;
+}
+.offline code {
+  color: var(--silk);
+}
+
+/* Code on the left, machine state on the right. */
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(500px, 44%);
+  min-height: 0;
+}
+
+.machine {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  border-left: 1px solid var(--pad-edge);
+}
+
+.source {
+  order: -1;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  background: var(--mask-deep);
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 14px 18px 14px 22px;
+}
+
+.panel-head,
+.source-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.panel-note {
+  font-size: 12px;
+  color: var(--via);
+}
+
+.source-head {
+  padding: 12px 18px 0;
+  margin-bottom: 4px;
+}
+.locked-note {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--via);
+}
+
+/* ---------- Pads (registers and stack slots) ---------- */
+
+.pad {
+  position: relative;
+  border: 1px solid var(--pad-edge);
+  border-radius: 3px;
+  background: var(--mask-deep);
+}
+
+.glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px var(--copper), 0 0 18px -3px var(--copper), inset 0 0 12px -4px var(--copper);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.reg {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 9px;
+  min-width: 0;
+  border-color: transparent;
+  background: var(--mask-deep);
+}
+.reg-grid > .reg:first-child {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.reg-name {
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.reg-name b {
+  font-weight: 600;
+}
+.reg-name span {
+  color: var(--via);
+  font-family: 'Martian Mono', monospace;
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+.reg-value {
+  font-family: 'Martian Mono', monospace;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 0;
+}
+.reg.zero .reg-value {
+  color: var(--via);
+  opacity: 0.5;
+}
+.reg.changed .reg-value {
+  color: var(--copper);
+  opacity: 1;
+}
+.reg.em-sp {
+  box-shadow: inset 2px 0 0 var(--copper);
+}
+.reg.em-fp {
+  box-shadow: inset 2px 0 0 var(--fault);
+}
+
+/* Odometer: every column clips its characters so they roll in and out. */
+.odometer {
+  position: relative;
+  display: inline-flex;
+}
+.odo-col {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  user-select: none;
+}
+.odo-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  color: transparent;
+  white-space: pre;
+}
+.odo-sizer {
+  visibility: hidden;
+}
+.odo-char {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+
+/* ---------- Stack: a pile of frame blocks ---------- */
+
+.stack {
+  padding-top: 6px;
+}
+
+.stack-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.link-toggle {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  font-size: 12px;
+  color: var(--via);
+  cursor: pointer;
+}
+.link-toggle:hover,
+.link-toggle[aria-pressed='true'] {
+  color: var(--silk);
+}
+
+.stack-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 2px 16px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pad-edge) transparent;
+}
+
+.pile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.block {
+  position: relative;
+  margin-left: 64px;
+  border: 1px solid var(--pad-edge);
+  border-radius: 8px;
+  background: var(--mask-deep);
+  /* A thick bottom edge so each frame reads as a physical block in the pile. */
+  box-shadow: 0 3px 0 0 var(--pad-edge);
+}
+.block.current {
+  border-color: var(--copper);
+  box-shadow: 0 3px 0 0 color-mix(in srgb, var(--copper) 55%, var(--mask-deep));
+}
+.block.base {
+  background: var(--mask);
+}
+.block.free {
+  background: transparent;
+  border-style: dashed;
+  box-shadow: none;
+  opacity: 0.75;
+}
+
+.block-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 12px 6px;
+  border-bottom: 1px solid var(--mask-line);
+}
+.block.free .block-head {
+  border-bottom-style: dashed;
+}
+.block-title {
+  font-family: 'Martian Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.block.current .block-title {
+  color: var(--copper);
+}
+.block.free .block-title,
+.block.base .block-title {
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--via);
+}
+.block-sub {
+  font-size: 11.5px;
+  color: var(--via);
+}
+.block-running {
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: var(--copper-soft);
+  color: var(--copper);
+}
+.block-size {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--via);
+}
+
+.slots {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0;
+}
+
+.slot {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px 58px;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  /* Clip vertically for the expand animation, but let the sp/s0 pills sit outside the block. */
+  overflow-x: visible;
+  overflow-y: clip;
+}
+.slot + .slot {
+  border-top: 1px solid var(--mask-line);
+}
+.with-addr .slot {
+  grid-template-columns: minmax(0, 1fr) 96px 150px 58px;
+}
+
+.slot .glow {
+  inset: 1px 4px;
+  border-radius: 5px;
+}
+
+.slot-gutter {
+  position: absolute;
+  left: -64px;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.pill {
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 10px;
+  display: inline-grid;
+  place-items: center;
+  font-family: 'Martian Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+}
+.pill.sp {
+  background: var(--copper);
+  color: var(--copper-ink);
+}
+.pill.fp {
+  border: 1.5px solid var(--fault);
+  color: var(--fault);
+  background: var(--mask);
+}
+
+.slot-desc {
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slot-note {
+  color: var(--via);
+  opacity: 0.75;
+}
+.reg-chip {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--copper-soft);
+  color: var(--copper);
+}
+
+.slot-addr {
+  font-family: 'Martian Mono', monospace;
+  font-size: 10.5px;
+  color: var(--via);
+  opacity: 0.75;
+}
+.slot-value {
+  font-family: 'Martian Mono', monospace;
+  font-size: 12.5px;
+}
+.slot.zero .slot-value {
+  color: var(--via);
+  opacity: 0.6;
+}
+.slot.changed .slot-value {
+  color: var(--copper);
+  opacity: 1;
+}
+.slot-off {
+  font-family: 'Martian Mono', monospace;
+  font-size: 10.5px;
+  color: var(--via);
+  text-align: right;
+}
+.block.free .slot-value,
+.block.free .slot-off {
+  opacity: 0.45;
+}
+
+.empty {
+  color: var(--via);
+  font-size: 13px;
+  max-width: 44ch;
+  margin: 8px 0 0;
+}
+
+/* ---------- Editor ---------- */
+
+.editor {
+  min-height: 0;
+  position: relative;
+}
+.editor > div,
+.editor .cm-editor {
+  height: 100%;
+}
+.editor.locked .cm-content {
+  cursor: default;
+}
+
+.cm-exec-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--copper-soft);
+  border-left: 3px solid var(--copper);
+  opacity: 0;
+  transition:
+    transform 0.42s cubic-bezier(0.34, 1.3, 0.5, 1),
+    height 0.2s ease,
+    opacity 0.2s ease;
+}
+.cm-exec-bar.on {
+  opacity: 1;
+}
+
+.cm-hex-gutter .cm-gutterElement {
+  font-size: 10px;
+  color: var(--via);
+  padding: 0 14px 0 6px;
+  white-space: nowrap;
+}
+.cm-hex-gutter [data-expanded] {
+  color: var(--syn-num);
+}
+
+.cm-bp-gutter .cm-gutterElement {
+  width: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cm-bp-gutter .cm-gutterElement:hover::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fault);
+  opacity: 0.35;
+}
+.cm-bp-dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--fault);
+  box-shadow: 0 0 0 2px var(--fault-soft);
+}
+
+.cm-diag-line.error {
+  background: var(--fault-soft);
+}
+.cm-diag-msg {
+  margin-left: 18px;
+  font-family: 'Schibsted Grotesk', sans-serif;
+  font-size: 12px;
+  color: var(--fault);
+}
+.cm-diag-msg.warning {
+  color: var(--syn-num);
+}
+
+/* ---------- Console ---------- */
+
+.console {
+  border-top: 1px solid var(--pad-edge);
+  padding: 10px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 38vh;
+  overflow: auto;
+  background: var(--mask);
+}
+
+.console-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  font-size: 13px;
+}
+
+.console .label {
+  color: var(--via);
+  font-size: 12px;
+  margin-right: 8px;
+}
+
+.step-count {
+  font-family: 'Martian Mono', monospace;
+  font-size: 12px;
+}
+
+.next-ins,
+.prev-ins {
+  display: inline-flex;
+  align-items: baseline;
+}
+.next-ins code {
+  display: inline-flex;
+  gap: 12px;
+  font-size: 12px;
+}
+.next-ins .pc,
+.next-ins .hex {
+  color: var(--via);
+}
+.next-ins .asm {
+  color: var(--copper);
+  font-weight: 500;
+}
+.prev-ins code {
+  font-size: 12px;
+  color: var(--via);
+}
+
+.finish {
+  font-weight: 600;
+}
+.finish.exited {
+  color: var(--copper);
+}
+.finish.signal {
+  color: var(--fault);
+}
+.past {
+  color: var(--syn-num);
+  font-size: 12px;
+}
+.idle {
+  color: var(--via);
+}
+
+.notice {
+  margin: 0;
+  font-size: 13px;
+  color: var(--syn-num);
+}
+
+.diag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  display: grid;
+  gap: 4px;
+}
+.diag-list .error {
+  color: var(--fault);
+}
+.diag-list .warning {
+  color: var(--syn-num);
+}
+.diag-line {
+  font-family: 'Martian Mono', monospace;
+  font-size: 11px;
+  margin-right: 10px;
+  color: var(--via);
+}
+
+.stdout pre {
+  margin: 4px 0 0;
+  font-size: 12px;
+  white-space: pre-wrap;
+  max-height: 120px;
+  overflow: auto;
+}
+
+/* ---------- Trace overlay ---------- */
+
+.trace-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+  overflow: visible;
+}
+.trace {
+  fill: none;
+  stroke: var(--copper);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.trace-glow {
+  fill: none;
+  stroke: var(--copper);
+  stroke-width: 5;
+  opacity: 0.22;
+  stroke-linejoin: round;
+}
+.via {
+  fill: var(--mask-deep);
+  stroke: var(--copper);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ---------- Plain gdb TUI layout (layout regs) ---------- */
+
+.gdb-workbench {
+  /* gdb's TUI colour roles, mapped onto the active theme. */
+  --term-bg: var(--mask);
+  --term-fg: var(--silk);
+  --term-box: var(--pad-edge);
+  --term-hl: var(--copper-soft);
+  --term-hl-fg: var(--silk);
+  --term-sym: var(--syn-num);
+  --term-op: var(--syn-label);
+  --term-reg: var(--syn-reg);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  background: var(--term-bg);
+  color: var(--term-fg);
+}
+
+.gdb {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 10px;
+  min-height: 0;
+  padding: 12px 6px 6px;
+}
+
+/* Right column: registers on top, disassembly below. */
+.gdb-term {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.gdb-box {
+  position: relative;
+  min-height: 0;
+  border: 1px solid var(--term-box);
+  border-radius: 6px;
+  background: var(--mask-deep);
+}
+
+.gdb-title {
+  position: absolute;
+  top: -0.8em;
+  left: 12px;
+  padding: 0 6px;
+  /* Straddles the border: page colour above it, box colour below. */
+  background: linear-gradient(var(--term-bg) 50%, var(--mask-deep) 50%);
+  color: var(--via);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.gdb-regs {
+  display: flex;
+  padding: 12px 6px 8px;
+  max-height: 45vh;
+}
+
+/* Scroll inside the box: an overflowing .gdb-regs would clip the title that sits on its border. */
+.gdb-reg-grid {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36ch, 1fr));
+  align-content: start;
+}
+
+.gdb-reg {
+  display: grid;
+  grid-template-columns: 6ch 19ch 1fr;
+  white-space: pre;
+}
+.gdb-reg > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gdb-reg.changed {
+  background: var(--term-hl);
+  color: var(--term-hl-fg);
+}
+
+.gdb-asm {
+  display: flex;
+  min-height: 0;
+}
+
+.gdb-asm-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 6px 0;
+}
+
+.gdb-line {
+  display: flex;
+  white-space: pre;
+}
+.gdb-marker {
+  width: 2ch;
+  flex: none;
+  text-align: right;
+}
+.gdb-line.current .gdb-text {
+  background: var(--term-hl);
+  color: var(--term-hl-fg);
+  box-shadow: inset 2px 0 0 var(--copper);
+}
+.gdb-line.current .gdb-marker {
+  color: var(--copper);
+}
+.gdb-line.current .gdb-text * {
+  color: inherit;
+}
+.gdb-addr,
+.gdb-num {
+  color: var(--term-addr);
+}
+.gdb-where {
+  display: inline-block;
+  margin-right: 4ch;
+}
+.gdb-sym {
+  color: var(--term-sym);
+}
+.gdb-op {
+  display: inline-block;
+  min-width: 8ch;
+  color: var(--term-op);
+}
+.gdb-reg-name {
+  color: var(--term-reg);
+}
+
+/* Source editor: the left column of the gdb layout. */
+.gdb-src {
+  order: 0; /* .source jumps first elsewhere; here it stays in the left column */
+  grid-template-rows: auto minmax(0, 1fr);
+  border: 1px solid var(--term-box);
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* ---------- Narrow screens: editor first, machine state below ---------- */
+
+@media (max-width: 1100px) {
+  .app {
+    height: auto;
+    min-height: 100vh;
+  }
+  .workbench,
+  .gdb {
+    grid-template-columns: 1fr;
+  }
+  .gdb-asm {
+    height: 50vh;
+  }
+  .source {
+    order: -1;
+    grid-template-rows: auto 60vh auto;
+  }
+  .machine {
+    border-left: none;
+    border-top: 1px solid var(--pad-edge);
+  }
+  .stack-scroll {
+    max-height: 70vh;
+  }
+}
+
+@media (max-width: 640px) {
+  .toolbar {
+    padding: 10px 16px;
+  }
+  .panel {
+    padding: 12px 16px;
+  }
+  .reg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slot {
+    grid-template-columns: minmax(0, 1fr) 110px 50px;
+  }
+  .stack-tools .link-toggle {
+    display: none;
+  }
+  .toolbar-end {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-exec-bar {
+    transition: opacity 0.15s;
+  }
+}

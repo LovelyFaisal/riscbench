@@ -1,0 +1,14 @@
+{
+  "name": "riscv-stack-visualizer",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n wsl,web -c yellow,cyan \"npm:server\" \"npm:client\"",
+    "server": "wsl -e bash -lc \"node server/index.js\"",
+    "client": "npm --prefix client run dev",
+    "start": "npm --prefix client run build && wsl -e bash -lc \"node server/index.js\"",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

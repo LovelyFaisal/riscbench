@@ -1,0 +1,5 @@
+node_modules/
+client/dist/
+*.tsbuildinfo
+# Personal reference images, not part of the app
+Screenshot_*.png
